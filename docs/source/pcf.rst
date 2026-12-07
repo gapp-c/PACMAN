@@ -489,6 +489,13 @@ This is useful to remove exposures that were planned shorter than the others (e.
 The same exposures are removed for the white and all spectroscopic light curve fits. Set to ``None`` to keep all exposures.
 
 
+mask_time_min, mask_time_max
+''''''''''''''''''''''''''''''''''''''''''''
+
+Removes exposures that fall in between ``mask_time_min`` and ``mask_time_max`` in BJD_TDB, without toffset subtracted.
+Can be used to mask contaminating events such as stellar flares or star spot crossings. Set either to ``None`` to keep all exposures.
+
+
 rescale_uncert
 ''''''''''''''''''''''''''''''''''''''''''''
 Rescales the uncertainties for the sampler (MCMC or nested sampling), so that the reduced chi2red = 1.

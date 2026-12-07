@@ -78,6 +78,12 @@ Let's remove the first orbit from every visit and the first exposure from every 
 | remove_first_orb             True
 | remove_which_orb             [0]
 
+The following parameters are only useful in specific cases, so let's leave them at None for now to keep all other exposures:
+
+| min_exposure_time_percent    None
+| mask_time_min                None
+| mask_time_max                None
+
 We can choose if we also want to run an MCMC using the emcee package after running the least squares routine. Alternatively, the user can run a nested sampling routine using the dynesty package. 
 Here, we run the least squares routine and then dynesty:
 

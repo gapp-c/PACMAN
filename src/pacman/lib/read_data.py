@@ -90,6 +90,19 @@ class Data:
             print('Leaving all exposures independent of their exposure time.')
 
         #####################################
+        # Removes exposures that land inside the specified time range
+        if meta.mask_time_min is not None and meta.mask_time_max is not None:
+            leave_ind_mask = (d['t_bjd'].value < meta.mask_time_min) | (d['t_bjd'].value > meta.mask_time_max)
+            d = d[leave_ind_mask]
+            # Remove the exposures from meta.iorbit_sp too
+            iorbit_sp = iorbit_sp[leave_ind_mask]
+            iexp_orb_sp = iexp_orb_sp[leave_ind_mask]
+            print(f'Removed {sum(~leave_ind_mask)} exposures because they were inside the masked time range.')
+        else:
+            print('Not masking specific time range.')
+
+
+        #####################################
         # repeat previous steps for rowshift if model_rowshift is needed
         if meta.calculate_rowshift and ('model_rowshift' in meta.s30_myfuncs):
             # read in data
@@ -113,6 +126,9 @@ class Data:
             if meta.min_exposure_time_percent is not None:
                 rowshift = rowshift[leave_ind_exp]
                 print(f'Removed {sum(~leave_ind_exp)} exposures from rowshift because their exposure time was too short.')
+            if meta.mask_time_min is not None and meta.mask_time_max is not None:
+                rowshift = rowshift[leave_ind_mask]
+                print(f'Removed {sum(~leave_ind_mask)} exposures from rowshift because they were inside the masked time range).')
         elif ('model_rowshift' in meta.s30_myfuncs) and not meta.calculate_rowshift:
             print('Please check if you ran s20 with "calculate_rowshift True". If not, you need to rerun s20 with this parameter on True in order to use "model_rowshift".')
 
