@@ -200,6 +200,8 @@ def get_initial_walkers(data, theta, theta_err, meta, fit_par):
         if parname == 'uncmulti_val':
             theta[j] = 1.0
             theta_err[j] = 0.1
+        elif parname == 'r3' and theta_err[j] > 1.:
+            theta_err[j] = 0.1
 
     pos = theta + 0.1 * theta_err * np.random.randn(meta.run_nwalkers, len(theta))
 
@@ -215,10 +217,11 @@ def get_initial_walkers(data, theta, theta_err, meta, fit_par):
                     f"Uniform prior requires p2 > p1, got p1={p1}, p2={p2}."
                 )
             
-            # If the least-squares fit returned an error larger than the definition interval,
+            # If the least-squares fit returned an error larger than 10x the definition interval,
             # draw the initial walkers from the prior instead
-            if theta_err[j] > (p2-p1)/2.:
+            if theta_err[j] > (p2-p1)*5.:
                 pos[:, j] = np.random.uniform(p1, p2, size=meta.run_nwalkers)
+                print("Initializing {parname} from prior, because of least-sqaures error {theta_err[j]}.")
             
             # If an initial walker position is outside of the prior bounds, set it to that prior bound instead.
             else:
