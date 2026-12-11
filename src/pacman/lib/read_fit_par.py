@@ -195,11 +195,11 @@ def get_initial_walkers(data, theta, theta_err, meta, fit_par):
 
     # Special treatment
     for j, parname in enumerate(data.free_parnames):
-        # The prior on uncmulti_val is fairly wide and some walkers like to find weird local maxima when the
-        # error bars are very large. So, I initiate uncmulti_val around one instead of drawing from the prior.
+        # When the prior on uncmulti_val is fairly wide, some walkers like to find weird local maxima after initiation by making
+        # the error bars very large. So, I initiate uncmulti_val close to one instead of drawing from the prior.
         if parname == 'uncmulti_val':
-            theta[j] = 1.0
-            theta_err[j] = 0.1
+            theta[j] = 1.05
+            theta_err[j] = 0.01
 
     pos = theta + 0.1 * theta_err * np.random.randn(meta.run_nwalkers, len(theta))
 
